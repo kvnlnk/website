@@ -14,8 +14,8 @@
 	"devDependencies": {
 		"@eslint/compat": "^1.2.5",
 		"@eslint/js": "^9.18.0",
-		"@skeletonlabs/skeleton": "^3.2.0",
-		"@skeletonlabs/skeleton-svelte": "^1.5.1",
+		"@fontsource/ibm-plex-mono": "^5.2.7",
+		"@fontsource/vt323": "^5.2.7",
 		"@sveltejs/adapter-vercel": "^5.6.3",
 		"@sveltejs/kit": "^2.22.0",
 		"@sveltejs/vite-plugin-svelte": "^6.0.0",

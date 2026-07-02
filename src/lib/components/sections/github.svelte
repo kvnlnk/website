@@ -9,6 +9,14 @@
 	let loading = $state(true);
 
 	onMount(async () => {
+		// Cache per session to dodge GitHub rate limits
+		const cached = sessionStorage.getItem('gh-stats');
+		if (cached) {
+			({ repos, stars, totalCommits, followers } = JSON.parse(cached));
+			loading = false;
+			return;
+		}
+
 		try {
 			// Fetch user info
 			const userRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`);
@@ -34,7 +42,9 @@
 				const commitData = await commitRes.json();
 				totalCommits = commitData.total_count ?? 500;
 			}
-		} catch (_) {
+
+			sessionStorage.setItem('gh-stats', JSON.stringify({ repos, stars, totalCommits, followers }));
+		} catch {
 			// Fallback to static values on rate limit
 			repos = 12;
 			stars = 0;
@@ -46,95 +56,35 @@
 	});
 </script>
 
-<div class="flex h-full w-full flex-col items-center justify-center gap-4" id="github">
-	<h2
-		class="bg-gradient-to-r from-white via-success-500 to-success-500 bg-clip-text p-4 text-2xl
-		font-bold whitespace-nowrap text-success-500 text-transparent sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl"
-	>
-		Discover my code
-	</h2>
-	<p class="max-w-xl text-center text-sm text-surface-300 sm:text-base md:text-lg">
-		I share all my open-source projects, contributions, and experiments on GitHub. Feel free to
-		explore and let's build something together!
-	</p>
-	<div class="flex w-full flex-col items-center">
+<section id="github" class="border-t border-crt-border py-16">
+	<div class="mx-auto w-full max-w-4xl px-4">
+		<h2 class="glow font-display text-4xl text-crt-green sm:text-5xl">
+			$ gh stats {GITHUB_USERNAME}
+		</h2>
+		<p class="mt-3 max-w-xl text-sm sm:text-base">
+			All my open-source projects, contributions and experiments live on GitHub. Feel free to
+			explore and let's build something together.
+		</p>
+
 		<!-- Stats -->
-		<div class="mt-8 grid w-full max-w-xl grid-cols-4 gap-6 text-center">
-			<div class="flex flex-col items-center gap-2">
-				<p class="text-2xl text-success-500 sm:text-3xl md:text-4xl">
-					{#if loading}
-						<span class="animate-pulse text-surface-600">--</span>
-					{:else}
-						{repos}+
-					{/if}
-				</p>
-				<p class="text-xs text-surface-400 sm:text-sm">Repos</p>
-			</div>
-			<div class="flex flex-col items-center gap-2">
-				<p class="text-2xl text-success-500 sm:text-3xl md:text-4xl">
-					{#if loading}
-						<span class="animate-pulse text-surface-600">--</span>
-					{:else}
-						{totalCommits.toLocaleString()}+
-					{/if}
-				</p>
-				<p class="text-xs text-surface-400 sm:text-sm">Commits</p>
-			</div>
-			<div class="flex flex-col items-center gap-2">
-				<p class="text-2xl text-success-500 sm:text-3xl md:text-4xl">
-					{#if loading}
-						<span class="animate-pulse text-surface-600">--</span>
-					{:else}
-						{stars}
-					{/if}
-				</p>
-				<p class="text-xs text-surface-400 sm:text-sm">Stars</p>
-			</div>
-			<div class="flex flex-col items-center gap-2">
-				<p class="text-2xl text-success-500 sm:text-3xl md:text-4xl">
-					{#if loading}
-						<span class="animate-pulse text-surface-600">--</span>
-					{:else}
-						{followers}
-					{/if}
-				</p>
-				<p class="text-xs text-surface-400 sm:text-sm">Followers</p>
-			</div>
+		<div class="mt-8 grid grid-cols-2 gap-px border border-crt-border bg-crt-border sm:grid-cols-4">
+			{#each [{ label: 'repos', value: `${repos}+` }, { label: 'commits', value: `${totalCommits.toLocaleString()}+` }, { label: 'stars', value: `${stars}` }, { label: 'followers', value: `${followers}` }] as stat (stat.label)}
+				<div class="flex flex-col items-center gap-1 bg-crt-bg p-5">
+					<p class="font-display text-4xl text-crt-green sm:text-5xl">
+						{#if loading}
+							<span class="animate-pulse text-crt-faint">▒▒</span>
+						{:else}
+							{stat.value}
+						{/if}
+					</p>
+					<p class="text-xs text-crt-faint">{stat.label}</p>
+				</div>
+			{/each}
 		</div>
 
 		<!-- Button -->
-		<div class="mt-8 mb-8">
-			<a
-				target="_blank"
-				href={GITHUB}
-				class="b rounded px-4 py-3 text-sm transition-colors sm:px-6 sm:py-3 sm:text-base md:px-8 md:py-4 md:text-lg"
-			>
-				<span class="text">View GitHub Profile</span>
-			</a>
+		<div class="mt-8">
+			<a target="_blank" href={GITHUB} class="btn-invert">[ view github profile → ]</a>
 		</div>
 	</div>
-</div>
-
-<style>
-	.b {
-		background: linear-gradient(to right, white 50%, var(--color-success-600) 50%);
-		background-size: 200% 100%;
-		background-position: right bottom;
-		transition: all 0.5s ease-out;
-	}
-
-	.b:hover {
-		background-position: left bottom;
-	}
-
-	.text {
-		color: white;
-	}
-	.b:hover {
-		box-shadow: 0 2px 16px var(--color-success-500);
-	}
-
-	.b:hover .text {
-		color: var(--color-success-500);
-	}
-</style>
+</section>

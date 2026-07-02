@@ -1,5 +1,8 @@
 <script>
 	import '../app.css';
+	import '@fontsource/vt323';
+	import '@fontsource/ibm-plex-mono/400.css';
+	import '@fontsource/ibm-plex-mono/600.css';
 	import Header from '$lib/components/layout/header.svelte';
 	import Footer from '$lib/components/layout/footer.svelte';
 
@@ -7,9 +10,21 @@
 	injectAnalytics({ mode: 'production' });
 </script>
 
-<div class="grid grid-rows-[auto_1fr_auto]">
+<svelte:head>
+	<title>Kevin Lingk — Software Developer</title>
+	<meta
+		name="description"
+		content="Portfolio of Kevin Lingk, software developer — projects, open source and contact."
+	/>
+	<meta name="theme-color" content="#0a0e0a" />
+</svelte:head>
+
+<!-- Scanlines + vignette overlay -->
+<div class="crt-overlay" aria-hidden="true"></div>
+
+<div class="grid min-h-svh grid-rows-[auto_1fr_auto]">
 	<!-- Header -->
-	<header class="sticky top-0 z-10 border-b border-gray-800 bg-surface-950 p-4 shadow-2xl">
+	<header class="sticky top-0 z-30 border-b border-crt-border bg-crt-bg">
 		<Header />
 	</header>
 
@@ -19,7 +34,7 @@
 	</main>
 
 	<!-- Footer -->
-	<footer class="bg-surface-900 p-4 shadow-md">
+	<footer class="border-t border-crt-border bg-crt-bg">
 		<Footer />
 	</footer>
 </div>

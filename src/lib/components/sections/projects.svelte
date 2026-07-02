@@ -1,35 +1,46 @@
 <script>
 	import ProjectTile from '../ui/projectTile.svelte';
 	import { PROJECTS } from '$lib/config';
+
+	let scroller = $state(null);
+
+	function scrollByDir(dir) {
+		if (!scroller) return;
+		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		scroller.scrollBy({
+			left: dir * scroller.clientWidth * 0.8,
+			behavior: reduced ? 'auto' : 'smooth'
+		});
+	}
 </script>
 
-<div class="flex h-full w-full flex-col items-center justify-center gap-4" id="projects">
-	<h2
-		class="short-underline p-4 font-bold whitespace-nowrap text-white sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl"
+<section id="projects" class="border-t border-crt-border py-16">
+	<div class="mx-auto flex w-full max-w-6xl items-end justify-between gap-4 px-4">
+		<div>
+			<h2 class="glow font-display text-4xl text-crt-green sm:text-5xl">$ ls ./projects</h2>
+			<p class="mt-2 text-sm text-crt-faint">{PROJECTS.length} entries ── scroll ──›</p>
+		</div>
+		<div class="hidden gap-2 md:flex">
+			<button
+				class="btn-invert px-3 py-1"
+				onclick={() => scrollByDir(-1)}
+				aria-label="Scroll projects left">‹</button
+			>
+			<button
+				class="btn-invert px-3 py-1"
+				onclick={() => scrollByDir(1)}
+				aria-label="Scroll projects right">›</button
+			>
+		</div>
+	</div>
+
+	<!-- Horizontal snap carousel; padding keeps first card aligned with the container above -->
+	<div
+		bind:this={scroller}
+		class="mt-8 flex snap-x snap-mandatory scroll-px-[max(1rem,calc((100vw-72rem)/2+1rem))] gap-5 overflow-x-auto px-[max(1rem,calc((100vw-72rem)/2+1rem))] pb-5"
 	>
-		My Projects
-	</h2>
-	<div class="flex w-full flex-row flex-wrap items-stretch justify-center gap-8">
-		{#each PROJECTS as project}
-			<ProjectTile {...project} />
+		{#each PROJECTS as project, i (project.title)}
+			<ProjectTile {...project} index={i} />
 		{/each}
 	</div>
-</div>
-
-<style>
-	/* Credit: https://stackoverflow.com/questions/23502675/css-underline-less-than-width-of-headline */
-	.short-underline {
-		display: inline-block;
-		position: relative;
-	}
-
-	.short-underline::after {
-		content: '';
-		position: absolute;
-		left: 25%;
-		bottom: -0.125rem;
-		width: 50%;
-		height: 0.3rem;
-		background: var(--color-success-500);
-	}
-</style>
+</section>

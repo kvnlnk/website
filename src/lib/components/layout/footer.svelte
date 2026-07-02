@@ -1,25 +1,20 @@
 <script>
-	import { EMAIL, GITHUB, LINKEDIN } from '$lib/config.js';
+	import { SOCIAL_LINKS } from '$lib/config.js';
 	let year = new Date().getFullYear();
 </script>
 
-<div class="flex flex-col items-center gap-y-6 py-4" id="contact">
-	<div class="flex flex-row gap-4">
-		<a
-			target="_blank"
-			href="mailto:{EMAIL}"
-			class="text-white transition-colors hover:text-success-500">E-Mail</a
-		>
-		<a target="_blank" href={GITHUB} class="text-white transition-colors hover:text-success-500"
-			>GitHub</a
-		>
-		<a target="_blank" href={LINKEDIN} class="text-white transition-colors hover:text-success-500"
-			>LinkedIn</a
-		>
+<div class="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-4 py-6 text-sm">
+	<div class="flex flex-row gap-2">
+		{#each SOCIAL_LINKS as { name, url } (name)}
+			<a
+				target="_blank"
+				href={url}
+				class="px-2 py-1 text-crt-dim transition-colors hover:bg-crt-green hover:text-crt-bg"
+				>[{name.toLowerCase()}]</a
+			>
+		{/each}
 	</div>
-	<div>
-		<p class="text-center text-sm text-white">
-			&copy; {year} kvnlnk. Created with lots of coffee.
-		</p>
-	</div>
+	<p class="text-center text-crt-faint">
+		© {year} kvnlnk ── fueled by coffee ── exit 0
+	</p>
 </div>

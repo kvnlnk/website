@@ -97,7 +97,9 @@
 						<p class="text-sm text-crt-amber">{error}</p>
 					{/if}
 
-					<div class="flex items-center justify-between gap-4">
+					<div
+						class="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+					>
 						<p class="text-xs text-crt-faint">
 							Or email me directly at <a
 								href="mailto:{EMAIL}"

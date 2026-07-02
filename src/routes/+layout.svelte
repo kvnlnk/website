@@ -28,8 +28,8 @@
 		<Header />
 	</header>
 
-	<!-- Main -->
-	<main class="w-full">
+	<!-- Main: min-w-0 stops the carousel's content width from widening the grid column -->
+	<main class="w-full min-w-0">
 		<slot />
 	</main>
 

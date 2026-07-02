@@ -37,7 +37,7 @@
 	<!-- Horizontal snap carousel; padding keeps first card aligned with the container above -->
 	<div
 		bind:this={scroller}
-		class="mt-8 flex snap-x snap-mandatory scroll-px-[max(1rem,calc((100vw-72rem)/2+1rem))] gap-5 overflow-x-auto px-[max(1rem,calc((100vw-72rem)/2+1rem))] pb-5"
+		class="mt-8 flex snap-x snap-mandatory scroll-px-[max(1rem,calc((100%-72rem)/2+1rem))] gap-5 overflow-x-auto overscroll-x-contain px-[max(1rem,calc((100%-72rem)/2+1rem))] pb-5"
 	>
 		{#each PROJECTS as project, i (project.title)}
 			<ProjectTile {...project} index={i} />

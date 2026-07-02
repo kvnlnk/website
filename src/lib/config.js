@@ -1,6 +1,6 @@
 export const NAME = 'Kevin Lingk';
 export const ROLE = 'Software Developer';
-export const TAGLINE = 'currently playing with AI and agents';
+export const TAGLINE = 'currently breaking things with AI agents';
 export const EMAIL = 'kevin.lingk@proton.me';
 export const GITHUB = 'https://github.com/kvnlnk';
 export const LINKEDIN = 'https://www.linkedin.com/in/kevin-lingk-471595360';

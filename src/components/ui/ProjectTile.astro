@@ -1,11 +1,12 @@
 ---
-import type { Project } from '../../data/projects';
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
 
-interface Props extends Project {
+type Props = CollectionEntry<'projects'>['data'] & {
 	index: number;
-}
+};
 
-const { title, description, link, imgSrc, tags, index } = Astro.props;
+const { title, description, link, image, tags, index } = Astro.props;
 const id = String(index + 1).padStart(2, '0');
 ---
 
@@ -25,11 +26,11 @@ const id = String(index + 1).padStart(2, '0');
 	</header>
 
 	<div class="border-b border-crt-border">
-		<img
-			src={imgSrc}
+		<Image
+			src={image}
 			class="crt-img aspect-[21/9] w-full object-cover"
 			alt={`${title} preview`}
-			loading="lazy"
+			width={768}
 		/>
 	</div>
 

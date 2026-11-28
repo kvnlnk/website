@@ -1,0 +1,21 @@
+---
+import { SOCIAL_LINKS } from '../../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<div class="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-4 py-6 text-sm">
+	<div class="flex flex-row gap-2">
+		{SOCIAL_LINKS.map(({ name, url }) => (
+			<a
+				target="_blank"
+				rel="noopener noreferrer"
+				href={url}
+				class="px-2 py-1 text-crt-dim transition-colors hover:bg-crt-green hover:text-crt-bg"
+			>
+				[{name.toLowerCase()}]
+			</a>
+		))}
+	</div>
+	<p class="text-center text-crt-faint">© {year} kvnlnk ── fueled by coffee ── exit 0</p>
+</div>

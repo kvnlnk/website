@@ -1,0 +1,72 @@
+---
+import { NAV_LINKS } from '../../data/site';
+---
+
+<div class="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4">
+	<a href="#home" class="glow font-display text-2xl text-crt-green">
+		kevin@lingk:~$
+	</a>
+
+	<!-- Desktop Nav -->
+	<nav class="hidden items-center gap-1 md:flex">
+		{NAV_LINKS.map(({ href, label }) => (
+			<a
+				href={href}
+				class="px-3 py-1 text-crt-dim transition-colors hover:bg-crt-green hover:text-crt-bg"
+			>
+				[{label}]
+			</a>
+		))}
+	</nav>
+
+	<!-- Hamburger (Mobile) -->
+	<button
+		id="menu-open"
+		class="px-2 py-1 text-lg text-crt-green transition-colors hover:bg-crt-green hover:text-crt-bg md:hidden"
+		aria-label="Open menu"
+		aria-controls="mobile-nav"
+		aria-expanded="false"
+	>
+		[≡]
+	</button>
+</div>
+
+<!-- Mobile Nav Overlay: clicking the backdrop, the close button or a link closes it -->
+<div
+	id="mobile-nav"
+	class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-crt-bg/95 md:hidden"
+	hidden
+>
+	<button
+		data-close
+		class="absolute top-4 right-4 px-2 py-1 text-lg text-crt-green hover:bg-crt-green hover:text-crt-bg"
+		aria-label="Close menu"
+	>
+		[x]
+	</button>
+	{NAV_LINKS.map(({ href, label }) => (
+		<a
+			href={href}
+			class="px-3 py-1 text-2xl text-crt-dim transition-colors hover:bg-crt-green hover:text-crt-bg"
+		>
+			[{label}]
+		</a>
+	))}
+</div>
+
+<script>
+	const openBtn = document.getElementById('menu-open')!;
+	const nav = document.getElementById('mobile-nav')!;
+
+	function setOpen(open: boolean) {
+		nav.hidden = !open;
+		openBtn.setAttribute('aria-expanded', String(open));
+	}
+
+	openBtn.addEventListener('click', () => setOpen(true));
+	// Any click inside the overlay (backdrop, close button, link) closes it
+	nav.addEventListener('click', () => setOpen(false));
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && !nav.hidden) setOpen(false);
+	});
+</script>

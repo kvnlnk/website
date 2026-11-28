@@ -1,53 +1,58 @@
 # Portfolio Website
 
-My portfolio website built with SvelteKit, Vite, Tailwind CSS, and Skeleton UI. It showcases my projects, GitHub activity, and more with a clean, responsive design.
+My portfolio website, built with [Astro](https://astro.build) and Tailwind CSS. A CRT phosphor terminal theme showcasing my projects, GitHub activity and a contact form.
 
 ## Tech Stack
 
-- **SvelteKit**: Frontend framework
-- **Vite**: Build tool and dev server
-- **Tailwind CSS**: Utility-first CSS framework
-- **Skeleton UI**: UI component library for Svelte
-- **PostCSS**: CSS processing
+- **Astro**: static site, zero framework runtime; interactivity via small `<script>` tags
+- **Tailwind CSS v4**: styling (theme tokens in `src/styles/global.css`)
+- **TypeScript**: type-checked with `astro check`
+- **Vercel**: hosting and analytics
 
-## Installation
+## Getting started
 
-1. **Clone the repository:**
-   ```sh
-   git clone https://github.com/kvnlnk/website.git
-   cd website
-   ```
-2. **Install dependencies:**
-   ```sh
-   npm install
-   ```
+Requires Node.js 22.23.4 or newer.
 
-## Usage
+```sh
+git clone https://github.com/kvnlnk/website.git
+cd website
+npm install
+npm run dev
+```
 
-- **Start development server:**
+The dev server runs at `http://localhost:4321`.
 
-  ```sh
-  npm run dev
-  ```
+## Scripts
 
-  The app will be available at `http://localhost:5173` (default Vite port).
+| Command           | Description                            |
+| ----------------- | -------------------------------------- |
+| `npm run dev`     | Start the dev server                   |
+| `npm run build`   | Type-check and build to `dist/`        |
+| `npm run preview` | Preview the production build           |
+| `npm run check`   | Type-check `.astro` and `.ts` files    |
+| `npm run lint`    | Check formatting (Prettier) and ESLint |
+| `npm run format`  | Format all files with Prettier         |
 
-- **Build for production:**
+## Project structure
 
-  ```sh
-  npm run build
-  ```
-
-- **Preview production build:**
-  ```sh
-  npm run preview
-  ```
+```
+src/
+├── components/
+│   ├── layout/     # Header, Footer
+│   ├── sections/   # Landing, Projects, GitHub, Contact
+│   └── ui/         # BootSequence, ProjectTile
+├── data/           # Site config and project list
+├── layouts/        # Base HTML layout
+├── pages/          # index.astro
+└── styles/         # global.css (Tailwind + CRT theme)
+public/             # Static assets (favicon, project images)
+```
 
 ## Customization
 
-- Edit `src/lib/components/sections` to add or modify portfolio sections.
-- Update `src/lib/config.js` for site configuration.
-- Customize styles in `src/app.css` and `custom_theme.css`.
+- Site info (name, links, email): `src/data/site.ts`
+- Projects: `src/data/projects.ts`
+- Theme colors and effects: `src/styles/global.css`
 
 ## License
 

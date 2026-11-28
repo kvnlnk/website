@@ -3,35 +3,36 @@
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
+	"engines": {
+		"node": ">=22.23.4"
+	},
 	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
-		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''",
+		"dev": "astro dev",
+		"build": "astro check && astro build",
+		"preview": "astro preview",
+		"check": "astro check",
 		"format": "prettier --write .",
 		"lint": "prettier --check . && eslint ."
 	},
-	"devDependencies": {
-		"@eslint/compat": "^1.2.5",
-		"@eslint/js": "^9.18.0",
-		"@fontsource/ibm-plex-mono": "^5.2.7",
-		"@fontsource/vt323": "^5.2.7",
-		"@sveltejs/adapter-vercel": "^5.6.3",
-		"@sveltejs/kit": "^2.22.0",
-		"@sveltejs/vite-plugin-svelte": "^6.0.0",
-		"@tailwindcss/vite": "^4.1.13",
-		"eslint": "^9.18.0",
-		"eslint-config-prettier": "^10.0.1",
-		"eslint-plugin-svelte": "^3.0.0",
-		"globals": "^16.0.0",
-		"prettier": "^3.4.2",
-		"prettier-plugin-svelte": "^3.3.3",
-		"prettier-plugin-tailwindcss": "^0.6.11",
-		"svelte": "^5.0.0",
-		"tailwindcss": "^4.1.13",
-		"vite": "^7.1.5"
-	},
 	"dependencies": {
-		"@vercel/analytics": "^1.5.0"
+		"@fontsource/ibm-plex-mono": "^5.3.0",
+		"@fontsource/vt323": "^5.3.0",
+		"@vercel/analytics": "^2.0.1",
+		"astro": "^7.4.13"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"@eslint/js": "^10.0.1",
+		"@tailwindcss/vite": "^4.3.5",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.1.9",
+		"eslint-plugin-astro": "^3.2.3",
+		"globals": "^17.14.0",
+		"prettier": "^3.10.1",
+		"prettier-plugin-astro": "^1.1.2",
+		"prettier-plugin-tailwindcss": "^0.8.1",
+		"tailwindcss": "^4.3.5",
+		"typescript": "~6.0.0",
+		"typescript-eslint": "^8.74.0"
 	}
 }

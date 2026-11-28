@@ -1,13 +1,12 @@
-export const NAME = 'Kevin Lingk';
-export const ROLE = 'Software Developer';
-export const TAGLINE = 'currently breaking things with AI agents';
-export const EMAIL = 'kevin.lingk@proton.me';
-export const GITHUB = 'https://github.com/kvnlnk';
-export const LINKEDIN = 'https://www.linkedin.com/in/kevin-lingk-471595360';
+export interface Project {
+	title: string;
+	description: string;
+	imgSrc: string;
+	link: string;
+	tags: string[];
+}
 
-export const GITHUB_USERNAME = 'kvnlnk';
-
-export const PROJECTS = [
+export const PROJECTS: Project[] = [
 	{
 		title: 'UtilityBelt',
 		description:
@@ -64,10 +63,4 @@ export const PROJECTS = [
 		link: 'https://github.com/kvnlnk/snake-game',
 		tags: ['React', 'Express', 'SQLite', 'Canvas']
 	}
-];
-
-export const SOCIAL_LINKS = [
-	{ name: 'GitHub', url: GITHUB, icon: 'github' },
-	{ name: 'LinkedIn', url: LINKEDIN, icon: 'linkedin' },
-	{ name: 'Email', url: `mailto:${EMAIL}`, icon: 'email' }
 ];

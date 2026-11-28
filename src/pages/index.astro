@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BootSequence from '../components/ui/BootSequence.astro';
+import Landing from '../components/sections/Landing.astro';
+import Projects from '../components/sections/Projects.astro';
+import GitHub from '../components/sections/GitHub.astro';
+import Contact from '../components/sections/Contact.astro';
+---
+
+<Layout>
+	<BootSequence target="page-content" />
+
+	<!-- Hidden until the boot sequence powers it on -->
+	<div id="page-content" class="opacity-0">
+		<Landing />
+		<Projects />
+		<GitHub />
+		<Contact />
+	</div>
+
+	<!-- Without JS there is no boot sequence, so show the content right away -->
+	<noscript>
+		<style is:inline>
+			#page-content {
+				opacity: 1;
+			}
+		</style>
+	</noscript>
+</Layout>

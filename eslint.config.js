@@ -1,31 +1,19 @@
+import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier';
-import { includeIgnoreFile } from '@eslint/compat';
 import js from '@eslint/js';
-import svelte from 'eslint-plugin-svelte';
+import astro from 'eslint-plugin-astro';
+import tseslint from 'typescript-eslint';
 import globals from 'globals';
-import { fileURLToPath } from 'node:url';
-import svelteConfig from './svelte.config.js';
 
-const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
-
-/** @type {import('eslint').Linter.Config[]} */
-export default [
-	includeIgnoreFile(gitignorePath),
+export default defineConfig(
+	globalIgnores(['dist/', '.astro/', '.vercel/']),
 	js.configs.recommended,
-	...svelte.configs.recommended,
+	tseslint.configs.recommended,
+	astro.configs.recommended,
 	prettier,
-	...svelte.configs.prettier,
 	{
 		languageOptions: {
 			globals: { ...globals.browser, ...globals.node }
 		}
-	},
-	{
-		files: ['**/*.svelte', '**/*.svelte.js'],
-		languageOptions: { parserOptions: { svelteConfig } },
-		rules: {
-			// Single page with hash anchors and external links only — resolve() has nothing to resolve
-			'svelte/no-navigation-without-resolve': ['error', { ignoreLinks: true }]
-		}
 	}
-];
+);

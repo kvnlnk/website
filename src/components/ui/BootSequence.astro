@@ -1,0 +1,86 @@
+---
+/**
+ * Fake BIOS boot screen, shown once per session. When it finishes (or is skipped)
+ * the element with the id given in `target` gets the CRT power-on animation.
+ */
+interface Props {
+	target: string;
+}
+
+const { target } = Astro.props;
+
+const LINES = [
+	'KVNLNK BIOS v2.6.1',
+	'PHOSPHOR DISPLAY ........ OK',
+	'MEMORY TEST: 640K ....... OK',
+	'MOUNTING /projects ...... OK',
+	'BREWING COFFEE .......... OK',
+	'BOOTING PORTFOLIO.SYS'
+];
+---
+
+<div
+	id="boot-screen"
+	data-target={target}
+	class="fixed inset-0 z-40 flex flex-col justify-between bg-crt-bg p-6 transition-opacity duration-200"
+	hidden
+>
+	<div class="text-sm sm:text-base">
+		{LINES.map((line) => (
+			<p class="text-crt-green" hidden>
+				{line}
+			</p>
+		))}
+		<p class="cursor-block"></p>
+	</div>
+	<p class="text-xs text-crt-faint">press any key to skip_</p>
+</div>
+
+<script>
+	const STORAGE_KEY = 'crt-booted';
+
+	const screen = document.getElementById('boot-screen')!;
+	const content = document.getElementById(screen.dataset.target!)!;
+	const lines = screen.querySelectorAll<HTMLElement>('p[hidden]');
+
+	let timer: ReturnType<typeof setInterval> | undefined;
+	let fading = false;
+
+	function powerOn() {
+		content.classList.remove('opacity-0');
+		content.classList.add('animate-crt-on');
+	}
+
+	function finish() {
+		if (fading) return;
+		fading = true;
+		clearInterval(timer);
+		sessionStorage.setItem(STORAGE_KEY, '1');
+		screen.classList.add('opacity-0');
+		setTimeout(() => {
+			screen.hidden = true;
+			powerOn();
+		}, 250);
+		window.removeEventListener('keydown', finish);
+	}
+
+	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	if (sessionStorage.getItem(STORAGE_KEY) || reduced) {
+		powerOn();
+	} else {
+		screen.hidden = false;
+		screen.addEventListener('click', finish);
+		window.addEventListener('keydown', finish);
+
+		let shown = 0;
+		timer = setInterval(() => {
+			lines[shown].hidden = false;
+			shown += 1;
+			if (shown >= lines.length) {
+				clearInterval(timer);
+				setTimeout(finish, 400);
+			}
+		}, 300);
+	}
+</script>

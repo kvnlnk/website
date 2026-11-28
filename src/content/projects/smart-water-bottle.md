@@ -4,5 +4,5 @@ description: 'An intelligent water bottle system for monitoring and promoting he
 image: ../../assets/projects/smart_water_bottle.png
 link: https://github.com/kvnlnk/swpm-smart-water-bottle
 tags: ['Flutter', 'C#', 'FastEndpoints', 'C++', 'ESP32']
-order: 6
+order: 2
 ---

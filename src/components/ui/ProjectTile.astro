@@ -1,24 +1,34 @@
-<script>
-	let { title, description, link, imgSrc, tags = [], index = 0 } = $props();
+---
+import type { Project } from '../../data/projects';
 
-	const id = String(index + 1).padStart(2, '0');
-</script>
+interface Props extends Project {
+	index: number;
+}
+
+const { title, description, link, imgSrc, tags, index } = Astro.props;
+const id = String(index + 1).padStart(2, '0');
+---
 
 <a
 	target="_blank"
+	rel="noopener noreferrer"
 	href={link}
 	class="tile group flex w-[85vw] max-w-sm shrink-0 snap-start flex-col border border-crt-border bg-crt-panel transition-colors hover:border-crt-green sm:w-96"
 >
 	<header class="flex items-center justify-between border-b border-crt-border px-3 py-2 text-xs">
-		<h3 class="text-crt-green">▸ {id} ─ {title}</h3>
-		<span class="text-crt-faint" aria-hidden="true">─ □ ✕</span>
+		<h3 class="text-crt-green">
+			▸ {id} ─ {title}
+		</h3>
+		<span class="text-crt-faint" aria-hidden="true">
+			─ □ ✕
+		</span>
 	</header>
 
 	<div class="border-b border-crt-border">
 		<img
 			src={imgSrc}
 			class="crt-img aspect-[21/9] w-full object-cover"
-			alt="{title} preview"
+			alt={`${title} preview`}
 			loading="lazy"
 		/>
 	</div>
@@ -27,12 +37,10 @@
 		<p class="text-sm">{description}</p>
 	</article>
 
-	<footer
-		class="flex flex-wrap gap-x-3 gap-y-1 border-t border-crt-border p-4 pt-3 text-xs text-crt-faint"
-	>
-		{#each tags as tag (tag)}
+	<footer class="flex flex-wrap gap-x-3 gap-y-1 border-t border-crt-border p-4 pt-3 text-xs text-crt-faint">
+		{tags.map((tag) => (
 			<span class="transition-colors group-hover:text-crt-dim">[{tag}]</span>
-		{/each}
+		))}
 	</footer>
 </a>
 

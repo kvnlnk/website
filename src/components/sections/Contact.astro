@@ -1,0 +1,121 @@
+---
+import { EMAIL } from '../../data/site';
+
+const inputClass =
+	'w-full border border-crt-border bg-crt-panel px-3 py-2.5 text-sm text-crt-dim transition-colors outline-none placeholder:text-crt-faint/60 focus:border-crt-green';
+---
+
+<section id="contact" class="border-t border-crt-border py-16">
+	<div class="mx-auto w-full max-w-2xl px-4">
+		<h2 class="glow font-display text-4xl text-crt-green sm:text-5xl">$ ./send-message</h2>
+		<p class="mt-3 text-sm sm:text-base">
+			Have a question, an idea, or just want to say hi? Drop me a message.
+		</p>
+
+		<div class="mt-8">
+			<div id="contact-success" class="border border-crt-green bg-crt-panel p-6" hidden>
+				<p class="text-crt-green">message sent ── exit 0</p>
+				<p class="mt-2 text-sm text-crt-faint">I'll get back to you as soon as possible.</p>
+			</div>
+
+			<form id="contact-form" data-email={EMAIL} class="flex flex-col gap-4">
+				<input type="hidden" name="_subject" value="Portfolio Contact" />
+				<input type="hidden" name="_captcha" value="true" />
+				<input type="text" name="_honey" class="hidden" style="display:none" />
+
+				<div class="flex flex-col gap-2">
+					<label for="name" class="text-sm text-crt-faint">
+						name:
+					</label>
+					<input
+						type="text"
+						id="name"
+						name="name"
+						required
+						class={inputClass}
+						placeholder="your name"
+					/>
+				</div>
+
+				<div class="flex flex-col gap-2">
+					<label for="email" class="text-sm text-crt-faint">
+						email:
+					</label>
+					<input
+						type="email"
+						id="email"
+						name="email"
+						required
+						class={inputClass}
+						placeholder="your@email.com"
+					/>
+				</div>
+
+				<div class="flex flex-col gap-2">
+					<label for="message" class="text-sm text-crt-faint">
+						message:
+					</label>
+					<textarea
+						id="message"
+						name="message"
+						required
+						rows="5"
+						class:list={[inputClass, 'resize-none']}
+						placeholder="your message..."
+					></textarea>
+				</div>
+
+				<p id="contact-error" class="text-sm text-crt-amber" hidden></p>
+
+				<div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+					<p class="text-xs text-crt-faint">
+						Or email me directly at{' '}
+						<a
+							href={`mailto:${EMAIL}`}
+							class="text-crt-green underline transition-colors hover:text-crt-dim"
+						>
+							{EMAIL}
+						</a>
+					</p>
+					<button type="submit" class="btn-invert shrink-0">
+						[ send ]
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</section>
+
+<script>
+	const form = document.getElementById('contact-form') as HTMLFormElement;
+	const success = document.getElementById('contact-success')!;
+	const error = document.getElementById('contact-error')!;
+	const email = form.dataset.email!;
+
+	function showError(message: string) {
+		error.textContent = message;
+		error.hidden = false;
+	}
+
+	form.addEventListener('submit', async (e) => {
+		// Prevent default redirect
+		e.preventDefault();
+
+		try {
+			const res = await fetch(`https://formsubmit.co/${email}`, {
+				method: 'POST',
+				body: new FormData(form)
+			});
+			if (!res.ok) {
+				showError('Something went wrong. Please try again or email me directly.');
+				return;
+			}
+			form.reset();
+			form.hidden = true;
+			error.hidden = true;
+			success.hidden = false;
+		} catch {
+			showError('Network error. Please email me directly at ' + email);
+		}
+	});
+</script>

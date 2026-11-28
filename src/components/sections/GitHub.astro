@@ -46,51 +46,53 @@ const STATS = ['repos', 'commits', 'stars', 'followers'];
 		followers: number;
 	}
 
+	import { sessionGet, sessionSet } from '../../lib/session';
+
 	const CACHE_KEY = 'gh-stats';
+	const FALLBACK: Stats = { repos: 12, stars: 0, totalCommits: 500, followers: 1 };
 	const root = document.getElementById('gh-stats')!;
 	const username = root.dataset.username!;
 
+	/** GET a GitHub API endpoint; throws on non-2xx (e.g. 403 when rate-limited). */
+	async function gh(path: string) {
+		const res = await fetch(`https://api.github.com${path}`);
+		if (!res.ok) throw new Error(`GitHub API ${path}: ${res.status}`);
+		return res.json();
+	}
+
 	async function fetchStats(): Promise<Stats> {
-		const stats: Stats = { repos: 0, stars: 0, totalCommits: 0, followers: 0 };
+		const [user, repos] = await Promise.all([
+			gh(`/users/${username}`),
+			gh(`/users/${username}/repos?per_page=100&sort=updated`)
+		]);
 
-		const userRes = await fetch(`https://api.github.com/users/${username}`);
-		const userData = await userRes.json();
-		stats.followers = userData.followers ?? 0;
-		stats.repos = userData.public_repos ?? 0;
+		// Commit count is an estimate via search, which has its own stricter rate limit;
+		// don't let it take the other stats down with it
+		const totalCommits = await gh(`/search/commits?q=author:${username}&per_page=1`)
+			.then((data) => data.total_count ?? FALLBACK.totalCommits)
+			.catch(() => FALLBACK.totalCommits);
 
-		const reposRes = await fetch(
-			`https://api.github.com/users/${username}/repos?per_page=100&sort=updated`
-		);
-		const reposData = await reposRes.json();
-		if (Array.isArray(reposData)) {
-			stats.repos = reposData.length;
-			stats.stars = reposData.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-		}
-
-		// Estimate commits via GitHub search
-		const commitRes = await fetch(
-			`https://api.github.com/search/commits?q=author:${username}&per_page=1`
-		);
-		if (commitRes.ok) {
-			const commitData = await commitRes.json();
-			stats.totalCommits = commitData.total_count ?? 500;
-		}
-
-		return stats;
+		return {
+			repos: Array.isArray(repos) ? repos.length : (user.public_repos ?? 0),
+			stars: Array.isArray(repos)
+				? repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0)
+				: 0,
+			followers: user.followers ?? 0,
+			totalCommits
+		};
 	}
 
 	async function loadStats(): Promise<Stats> {
-		// Cache per session to dodge GitHub rate limits
-		const cached = sessionStorage.getItem(CACHE_KEY);
+		// Cache per session to dodge GitHub rate limits; only successful results are cached
+		const cached = sessionGet(CACHE_KEY);
 		if (cached) return JSON.parse(cached);
 
 		try {
 			const stats = await fetchStats();
-			sessionStorage.setItem(CACHE_KEY, JSON.stringify(stats));
+			sessionSet(CACHE_KEY, JSON.stringify(stats));
 			return stats;
 		} catch {
-			// Fallback to static values on rate limit
-			return { repos: 12, stars: 0, totalCommits: 500, followers: 1 };
+			return FALLBACK;
 		}
 	}
 

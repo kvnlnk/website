@@ -1,5 +1,5 @@
 ---
-import { EMAIL } from '../../data/site';
+import { EMAIL, FORMSUBMIT_ID } from '../../data/site';
 
 const inputClass =
 	'w-full border border-crt-border bg-crt-panel px-3 py-2.5 text-sm text-crt-dim transition-colors outline-none placeholder:text-crt-faint/60 focus:border-crt-green';
@@ -18,7 +18,12 @@ const inputClass =
 				<p class="mt-2 text-sm text-crt-faint">I'll get back to you as soon as possible.</p>
 			</div>
 
-			<form id="contact-form" data-email={EMAIL} class="flex flex-col gap-4">
+			<form
+				id="contact-form"
+				data-email={EMAIL}
+				data-form-id={FORMSUBMIT_ID}
+				class="flex flex-col gap-4"
+			>
 				<input type="hidden" name="_subject" value="Portfolio Contact" />
 				<input type="hidden" name="_captcha" value="true" />
 				<input type="text" name="_honey" class="hidden" style="display:none" />
@@ -94,6 +99,7 @@ const inputClass =
 	const success = document.getElementById('contact-success')!;
 	const error = document.getElementById('contact-error')!;
 	const email = form.dataset.email!;
+	const formId = form.dataset.formId!;
 
 	function showError(message: string) {
 		error.textContent = message;
@@ -104,7 +110,7 @@ const inputClass =
 
 	/** FormSubmit's AJAX endpoint answers with JSON; `success` may be a boolean or a string. */
 	async function send(data: FormData): Promise<boolean> {
-		const res = await fetch(`https://formsubmit.co/ajax/${email}`, {
+		const res = await fetch(`https://formsubmit.co/ajax/${formId}`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
 			body: JSON.stringify(Object.fromEntries(data))

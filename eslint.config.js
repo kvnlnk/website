@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 import globals from 'globals';
 
 export default defineConfig(
-	globalIgnores(['dist/', '.astro/', '.vercel/']),
+	globalIgnores(['dist/', '.astro/', '.vercel/', '.netlify/', '.wrangler/', '.output/']),
 	js.configs.recommended,
 	tseslint.configs.recommended,
 	astro.configs.recommended,

@@ -37,6 +37,8 @@ const LINES = [
 </div>
 
 <script>
+	import { sessionGet, sessionSet } from '../../lib/session';
+
 	const STORAGE_KEY = 'crt-booted';
 
 	const screen = document.getElementById('boot-screen')!;
@@ -55,7 +57,7 @@ const LINES = [
 		if (fading) return;
 		fading = true;
 		clearInterval(timer);
-		sessionStorage.setItem(STORAGE_KEY, '1');
+		sessionSet(STORAGE_KEY, '1');
 		screen.classList.add('opacity-0');
 		setTimeout(() => {
 			screen.hidden = true;
@@ -66,7 +68,7 @@ const LINES = [
 
 	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-	if (sessionStorage.getItem(STORAGE_KEY) || reduced) {
+	if (sessionGet(STORAGE_KEY) || reduced) {
 		powerOn();
 	} else {
 		screen.hidden = false;

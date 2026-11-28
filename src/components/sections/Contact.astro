@@ -77,7 +77,10 @@ const inputClass =
 							{EMAIL}
 						</a>
 					</p>
-					<button type="submit" class="btn-invert shrink-0">
+					<button
+						type="submit"
+						class="btn-invert shrink-0 disabled:cursor-wait disabled:opacity-60"
+					>
 						[ send ]
 					</button>
 				</div>
@@ -97,25 +100,39 @@ const inputClass =
 		error.hidden = false;
 	}
 
+	const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+	/** FormSubmit's AJAX endpoint answers with JSON; `success` may be a boolean or a string. */
+	async function send(data: FormData): Promise<boolean> {
+		const res = await fetch(`https://formsubmit.co/ajax/${email}`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+			body: JSON.stringify(Object.fromEntries(data))
+		});
+		if (!res.ok) return false;
+		const json = await res.json().catch(() => ({}));
+		return String(json.success) !== 'false';
+	}
+
 	form.addEventListener('submit', async (e) => {
-		// Prevent default redirect
 		e.preventDefault();
+		// Block double submits while a request is in flight
+		if (submitBtn.disabled) return;
+		submitBtn.disabled = true;
+		error.hidden = true;
 
 		try {
-			const res = await fetch(`https://formsubmit.co/${email}`, {
-				method: 'POST',
-				body: new FormData(form)
-			});
-			if (!res.ok) {
+			if (!(await send(new FormData(form)))) {
 				showError('Something went wrong. Please try again or email me directly.');
 				return;
 			}
 			form.reset();
 			form.hidden = true;
-			error.hidden = true;
 			success.hidden = false;
 		} catch {
 			showError('Network error. Please email me directly at ' + email);
+		} finally {
+			submitBtn.disabled = false;
 		}
 	});
 </script>

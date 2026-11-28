@@ -37,22 +37,43 @@ The dev server runs at `http://localhost:4321`.
 
 ```
 src/
+├── assets/         # Images processed by Astro (project previews)
 ├── components/
 │   ├── layout/     # Header, Footer
 │   ├── sections/   # Landing, Projects, GitHub, Contact
 │   └── ui/         # BootSequence, ProjectTile
-├── data/           # Site config and project list
+├── content/        # Markdown content (projects/)
+├── data/           # Site config
 ├── layouts/        # Base HTML layout
 ├── pages/          # index.astro
 └── styles/         # global.css (Tailwind + CRT theme)
-public/             # Static assets (favicon, project images)
+public/             # Static files served as-is (favicon, robots.txt)
 ```
 
 ## Customization
 
 - Site info (name, links, email): `src/data/site.ts`
-- Projects: `src/data/projects.ts`
+- Projects: one markdown file per project in `src/content/projects/` (see below)
 - Theme colors and effects: `src/styles/global.css`
+
+## Adding a project
+
+1. Put a preview image in `src/assets/projects/` (SVG, PNG or JPG; raster images are converted to WebP at build time).
+2. Create `src/content/projects/<name>.md`:
+
+   ```md
+   ---
+   title: My Project
+   description: One or two sentences shown on the card.
+   image: ../../assets/projects/my-project.png
+   link: https://github.com/kvnlnk/my-project
+   tags: [Astro, TypeScript]
+   order: 1 # optional, lower comes first; projects without order go last
+   draft: false # optional, true hides the project
+   ---
+   ```
+
+The frontmatter is validated against the schema in `src/content.config.ts`, so a missing field or invalid URL fails the build with a clear error.
 
 ## License
 

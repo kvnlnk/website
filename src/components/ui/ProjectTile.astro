@@ -28,7 +28,7 @@ const id = String(index + 1).padStart(2, '0');
 	<div class="border-b border-crt-border">
 		<Image
 			src={image}
-			class="crt-img aspect-[21/9] w-full object-cover"
+			class="aspect-[21/9] w-full object-cover"
 			alt={`${title} preview`}
 			width={768}
 		/>
@@ -46,20 +46,6 @@ const id = String(index + 1).padStart(2, '0');
 </a>
 
 <style>
-	/* Phosphor-tinted until hover, then the original brand colors "power on" */
-	.crt-img {
-		filter: grayscale(1) sepia(1) hue-rotate(65deg) saturate(2.2) brightness(0.9);
-		opacity: 0.85;
-		transition:
-			filter 0.3s ease,
-			opacity 0.3s ease;
-	}
-
-	.tile:hover .crt-img {
-		filter: none;
-		opacity: 1;
-	}
-
 	.tile:hover {
 		box-shadow: 0 0 24px rgb(51 255 102 / 0.15);
 	}

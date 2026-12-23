@@ -24,14 +24,30 @@ The dev server runs at `http://localhost:4321`.
 
 ## Scripts
 
-| Command           | Description                            |
-| ----------------- | -------------------------------------- |
-| `npm run dev`     | Start the dev server                   |
-| `npm run build`   | Type-check and build to `dist/`        |
-| `npm run preview` | Preview the production build           |
-| `npm run check`   | Type-check `.astro` and `.ts` files    |
-| `npm run lint`    | Check formatting (Prettier) and ESLint |
-| `npm run format`  | Format all files with Prettier         |
+| Command           | Description                              |
+| ----------------- | ---------------------------------------- |
+| `npm run dev`     | Start the dev server                     |
+| `npm run build`   | Type-check and build to `dist/`          |
+| `npm run preview` | Preview the production build             |
+| `npm run check`   | Type-check `.astro` and `.ts` files      |
+| `npm test`        | Build the site and run the browser tests |
+| `npm run lint`    | Check formatting (Prettier) and ESLint   |
+| `npm run format`  | Format all files with Prettier           |
+
+## Testing
+
+The [Playwright](https://playwright.dev) tests in `tests/` run against the production build. Install the browser once, then run them:
+
+```sh
+npx playwright install --only-shell chromium
+npm test
+```
+
+The test server uses port 4333; set `TEST_PORT` to change it. External requests are blocked or mocked, so no test reaches GitHub or FormSubmit. Projects are read from `src/content/projects/`, so adding one needs no test changes.
+
+## CI
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the jobs `lint`, `typecheck`, `test` and `build` on every pull request and on pushes to `main`. If a test fails, the Playwright report is attached to the run. Deployments are handled by Vercel's Git integration, not by this workflow.
 
 ## Project structure
 
@@ -47,6 +63,7 @@ src/
 ├── layouts/        # Base HTML layout
 ├── pages/          # index.astro
 └── styles/         # global.css (Tailwind + CRT theme)
+tests/              # Playwright tests
 public/             # Static files served as-is (favicon, robots.txt)
 ```
 

@@ -8,6 +8,10 @@ node_modules
 /dist
 .astro
 
+# Tests
+/playwright-report
+/test-results
+
 # OS
 .DS_Store
 Thumbs.db
